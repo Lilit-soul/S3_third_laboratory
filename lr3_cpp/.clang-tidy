@@ -1,0 +1,8 @@
+Checks: >
+  -*,
+  clang-diagnostic-error,
+  bugprone-*,
+  clang-analyzer-*,
+  -bugprone-easily-swappable-parameters,
+  -clang-analyzer-cplusplus.NewDeleteLeaks
+WarningsAsErrors: ''

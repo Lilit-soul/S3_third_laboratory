@@ -1,0 +1,28 @@
+run:
+  timeout: 5m
+  issues-exit-code: 1
+
+linters:
+  enable:
+    - errcheck      # Проверка обработки ошибок
+    - govet         # Подозрительные конструкции 
+    - staticcheck   # Статический анализ
+    - ineffassign   # Бесполезные присваивания
+    - unused        # Неиспользуемый код
+    - gofmt         # Форматирование
+    - revive        # Стилистические проверки 
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+  revive:
+    rules:
+      - name: exported
+        arguments:
+          - disableStutteringCheck
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck 
